@@ -1,0 +1,192 @@
+"File: Voice_Library_Choice.asm  Assembler  Version 2.98      Page 1
+
+
+   1  0000              #DEFINE	USE_PCM16_LIBRARY
+   2  0000              
+   3  0000              ;===========================================================================
+   4  0000              ;
+   5  0000              ; Voice Library Chioce File
+   6  0000              ;
+   7  0000              ;===========================================================================
+   8  0000              
+   9  0000              IFNDEF	PCL
+  10  0000              	#DEFINE	PCL [06H]
+  11  0000              ENDIF
+  12  0000              
+  13  0000              PUBLIC		_IS_USE_ADPCM4_LIBRARY
+  14  0000              PUBLIC		_IS_USE_UPCM8_LIBRARY
+  15  0000              PUBLIC		_IS_USE_PCM12_LIBRARY
+  16  0000              PUBLIC		_IS_USE_PCM16_LIBRARY
+  17  0000              
+  18  0000              
+  19  0000              PUBLIC		CHECK_VOICE_PLAY_WHAT
+  20  0000              PUBLIC		CHECK_CONTROL_CODE
+  21  0000              
+  22  0000              EXTERN		_ISR_RETURN		:NEAR
+  23  0000              
+  24  0000              IFDEF		USE_ADPCM4_LIBRARY
+  25  0000              	EXTERN 		_ADPCM4_PLAY_VOICE_DATA :NEAR
+  26  0000              	EXTERN 		ADPCM4_JUDGE_CONTROL_CODE :NEAR
+  27  0000              ENDIF
+  28  0000              
+  29  0000              IFDEF 		USE_UPCM8_LIBRARY
+  30  0000              	EXTERN 		_UPCM8_PLAY_VOICE_DATA :NEAR
+  31  0000              	EXTERN 		UPCM8_JUDGE_CONTROL_CODE :NEAR
+  32  0000              ENDIF
+  33  0000              
+  34  0000              IFDEF 		USE_PCM12_LIBRARY
+  35  0000              	EXTERN 		_PCM12_PLAY_VOICE_DATA :NEAR
+  36  0000              	EXTERN 		PCM12_JUDGE_CONTROL_CODE :NEAR
+  37  0000              ENDIF
+  38  0000              
+  39  0000              IFDEF 		USE_PCM16_LIBRARY
+  40  0000              	EXTERN 		_PCM16_PLAY_VOICE_DATA :NEAR
+  41  0000              	EXTERN 		PCM16_JUDGE_CONTROL_CODE :NEAR
+  42  0000              ENDIF
+  43  0000              
+  44  0000              
+  45  0000              ;******************************************************************
+  46  0000              ;
+  47  0000              ; Check What Library Is Use
+  48  0000              ;
+  49  0000              ;******************************************************************
+  50  0000              LibraryIsUseCode	.SECTION	'CODE'
+  51  0000              
+  52  0000              ;==================================================================
+  53  0000              ; Name: _IS_USE_ADPCM4_LIBRARY
+  54  0000              ; Function:
+  55  0000              ;==================================================================
+  56  0000              _IS_USE_ADPCM4_LIBRARY PROC
+  57  0000              
+  58  0000              IFDEF		USE_ADPCM4_LIBRARY
+  59  0000              		RET		A,1
+"File: Voice_Library_Choice.asm  Assembler  Version 2.98      Page 2
+
+  60  0000              ELSE
+  61  0000  0900        		RET		A,0
+  62  0001              ENDIF
+  63  0001              
+  64  0001              _IS_USE_ADPCM4_LIBRARY ENDP
+  65  0001              ;==================================================================
+  66  0001              ; Name: _IS_USE_UPCM8_LIBRARY
+  67  0001              ; Function:
+  68  0001              ;==================================================================
+  69  0001              _IS_USE_UPCM8_LIBRARY PROC
+  70  0001              
+  71  0001              IFDEF 		USE_UPCM8_LIBRARY
+  72  0001              		RET		A,1
+  73  0001              ELSE
+  74  0001  0900        		RET		A,0
+  75  0002              ENDIF
+  76  0002              
+  77  0002              _IS_USE_UPCM8_LIBRARY ENDP
+  78  0002              ;==================================================================
+  79  0002              ; Name: _IS_USE_PCM12_LIBRARY
+  80  0002              ; Function:
+  81  0002              ;==================================================================
+  82  0002              _IS_USE_PCM12_LIBRARY PROC
+  83  0002              
+  84  0002              IFDEF 		USE_PCM12_LIBRARY
+  85  0002              		RET		A,1
+  86  0002              ELSE
+  87  0002  0900        		RET		A,0
+  88  0003              ENDIF
+  89  0003              
+  90  0003              _IS_USE_PCM12_LIBRARY ENDP
+  91  0003              ;==================================================================
+  92  0003              ; Name: _IS_USE_PCM16_LIBRARY
+  93  0003              ; Function:
+  94  0003              ;==================================================================
+  95  0003              _IS_USE_PCM16_LIBRARY PROC
+  96  0003              
+  97  0003              IFDEF 		USE_PCM16_LIBRARY
+  98  0003  0901        		RET		A,1
+  99  0004              ELSE
+ 100  0004              		RET		A,0
+ 101  0004              ENDIF
+ 102  0004              
+ 103  0004              _IS_USE_PCM16_LIBRARY ENDP
+ 104  0004              
+ 105  0004              ;******************************************************************
+ 106  0004              ;
+ 107  0004              ; Library Check What To Do Next
+ 108  0004              ;
+ 109  0004              ;******************************************************************
+ 110  0000              CheckChoiceCode	.SECTION	AT	000583H		'CODE'
+ 111  0000              
+ 112  0000              ;==================================================================
+ 113  0000              ; Name: CHECK_CONTROL_CODE
+ 114  0000              ; Function:
+ 115  0000              ;==================================================================
+ 116  0000              CHECK_CONTROL_CODE PROC
+ 117  0000              
+ 118  0000  0386        		ADDM	A, PCL
+ 119  0001              		
+"File: Voice_Library_Choice.asm  Assembler  Version 2.98      Page 3
+
+ 120  0001              IFDEF		USE_ADPCM4_LIBRARY
+ 121  0001              	JMP		ADPCM4_JUDGE_CONTROL_CODE	; 00H - judge HT-ADPCM4 control code
+ 122  0001              ELSE
+ 123  0001  2800     E  	JMP		_ISR_RETURN
+ 124  0002              ENDIF
+ 125  0002              
+ 126  0002              IFDEF 		USE_UPCM8_LIBRARY
+ 127  0002              	JMP		UPCM8_JUDGE_CONTROL_CODE	; 01H - judge HT-UPCM8 control code
+ 128  0002              ELSE
+ 129  0002  2800     E  	JMP		_ISR_RETURN
+ 130  0003              ENDIF
+ 131  0003              
+ 132  0003              IFDEF 		USE_PCM12_LIBRARY
+ 133  0003              	JMP		PCM12_JUDGE_CONTROL_CODE	; 02H - judge HT-PCM12 control code
+ 134  0003              ELSE
+ 135  0003  2800     E  	JMP		_ISR_RETURN
+ 136  0004              ENDIF
+ 137  0004              
+ 138  0004              IFDEF 		USE_PCM16_LIBRARY
+ 139  0004  2800     E  	JMP		PCM16_JUDGE_CONTROL_CODE	; 03H - judge HT-PCM16 control code
+ 140  0005              ELSE
+ 141  0005              	JMP		_ISR_RETURN
+ 142  0005              ENDIF
+ 143  0005              
+ 144  0005              CHECK_CONTROL_CODE ENDP
+ 145  0005              
+ 146  0005              ;==================================================================
+ 147  0005              ; Name: CHECK_VOICE_PLAY_WHAT
+ 148  0005              ; Function:
+ 149  0005              ;==================================================================
+ 150  0005              CHECK_VOICE_PLAY_WHAT PROC
+ 151  0005              
+ 152  0005  0386        		ADDM	A, PCL
+ 153  0006              		
+ 154  0006              IFDEF		USE_ADPCM4_LIBRARY
+ 155  0006              	JMP		_ADPCM4_PLAY_VOICE_DATA		; 00H - play HT-ADPCM4 voice
+ 156  0006              ELSE
+ 157  0006  2800     E  	JMP		_ISR_RETURN
+ 158  0007              ENDIF
+ 159  0007              
+ 160  0007              IFDEF 		USE_UPCM8_LIBRARY
+ 161  0007              	JMP		_UPCM8_PLAY_VOICE_DATA		; 01H - play HT-UPCM8 voice
+ 162  0007              ELSE
+ 163  0007  2800     E  	JMP		_ISR_RETURN
+ 164  0008              ENDIF
+ 165  0008              
+ 166  0008              IFDEF 		USE_PCM12_LIBRARY
+ 167  0008              	JMP		_PCM12_PLAY_VOICE_DATA		; 02H - play HT-PCM12 voice
+ 168  0008              ELSE
+ 169  0008  2800     E  	JMP		_ISR_RETURN
+ 170  0009              ENDIF
+ 171  0009              
+ 172  0009              IFDEF 		USE_PCM16_LIBRARY
+ 173  0009  2800     E  	JMP		_PCM16_PLAY_VOICE_DATA		; 03H - play HT-PCM16 voice
+ 174  000A              ELSE
+ 175  000A              	JMP		_ISR_RETURN
+ 176  000A              ENDIF
+ 177  000A              
+ 178  000A              CHECK_VOICE_PLAY_WHAT ENDP
+ 179  000A              
+"File: Voice_Library_Choice.asm  Assembler  Version 2.98      Page 4
+
+ 180  000A              
+
+
+        0 Errors, 0 Warnings

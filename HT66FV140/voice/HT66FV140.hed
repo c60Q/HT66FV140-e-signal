@@ -1,0 +1,807 @@
+#define SystemFrequency 16000000
+#define _Total_Voice_Number 04H
+#define _Total_Sentence_Number 00H
+#define _Last_Voice_File_Num 03H
+#define _Last_Sentence_File_Num 0FFFFFFFFH
+#define _HT66FV140_
+
+                                                                              
+;===========================================================================
+; Function	: HT66fv140 Voice Library HED File
+; Version	: 1.00 (the same as Voice Library)
+; Build Date	: 2013/11/5
+; Revision Date : 2018/05/16
+; Remark	: this HED defineds the voice library interface
+;===========================================================================
+
+;***************************************************************************
+;
+;	Definition
+;
+;***************************************************************************
+; Register Map
+IFNDEF	IAR0
+	#DEFINE		IAR0		[00H]
+ENDIF
+IFNDEF	IAR1
+	#DEFINE		IAR1		[02H]
+ENDIF
+IFNDEF	MP1L
+	#DEFINE		MP1L		[03H]
+ENDIF
+IFNDEF	MP1H
+	#DEFINE		MP1H		[04H]
+ENDIF
+
+IFNDEF	ACC
+	#DEFINE		ACC		[05H]
+ENDIF
+IFNDEF	INTC0
+	#DEFINE		INTC0		[010H]
+ENDIF
+IFNDEF	DAL
+	#DEFINE		DAL		[075H]
+ENDIF
+IFNDEF	DAH
+	#DEFINE		DAH		[076H]
+ENDIF
+IFNDEF	TM0AL
+	#DEFINE		TM0AL		[02BH]	
+ENDIF
+IFNDEF	TM0AH
+	#DEFINE		TM0AH		[02CH]		
+ENDIF
+	
+IFNDEF	TM0C0
+	#DEFINE		TM0C0		[027H]		
+ENDIF
+
+IFNDEF	TM0C1
+	#DEFINE		TM0C1		[028H]	
+ENDIF
+
+IFNDEF	TM1C0
+	#DEFINE		TM1C0		[030H]	
+ENDIF
+
+IFNDEF	TM1C1
+	#DEFINE		TM1C1		[031H]	
+ENDIF
+	
+IFNDEF	TM1AL
+	#DEFINE		TM1AL		[034H]	
+ENDIF
+
+IFNDEF	TM1AH
+	#DEFINE		TM1AH		[035H]		
+ENDIF
+
+IFNDEF	USVC
+	#DEFINE		USVC		[06FH]
+ENDIF
+
+IFNDEF	SCC
+	#DEFINE		SCC	    	[020H]
+ENDIF
+IFNDEF	HIRCC
+	#DEFINE		HIRCC	    [021H]
+ENDIF
+
+IFNDEF	C
+	#DEFINE		C		[0AH].0
+ENDIF
+IFNDEF	Z
+	#DEFINE		Z		[0AH].2
+ENDIF
+IFNDEF	EMI
+	#DEFINE		EMI		[010H].0
+ENDIF
+IFNDEF	T1ON
+	#DEFINE		T1ON		[030H].3
+ENDIF
+IFNDEF	T0ON
+	#DEFINE		T0ON		[027H].3
+ENDIF
+
+IFNDEF	DACEN
+	#DEFINE		DACEN		[071H].0
+ENDIF
+IFNDEF	PTMA0E
+	#DEFINE		PTMA0E		[03CH].1
+ENDIF
+IFNDEF	MF1F
+	#DEFINE		MF1F		[010H].6
+ENDIF 
+
+IFNDEF	MF1E
+	#DEFINE		MF1E		[010H].3
+ENDIF 
+IFNDEF	 PAEN
+	#DEFINE		 PAEN		[071H].1
+ENDIF
+
+
+
+
+; Misc.
+
+#DEFINE  VOICE_DELAY                0FFH
+
+; loop count for voice ramp to normal
+IF   SystemFrequency==012000000        
+       #DEFINE  VOICE_RAMP_LOOP_CNT		80	        
+ 
+ELSEIF    SystemFrequency==016000000        
+        #DEFINE  VOICE_RAMP_LOOP_CNT		100	        
+      
+ ELSE       
+        #DEFINE  VOICE_RAMP_LOOP_CNT		50	
+ENDIF 
+;***************************************************************************
+;
+;	Public & Extern
+;
+;***************************************************************************
+
+EXTERN  _PLAY_VOICE_INITIAL	:NEAR
+EXTERN  _PLAY_VOICE_ISR		:NEAR
+EXTERN  _STOP_PLAY		:NEAR
+EXTERN  _PLAY_SENTENCE_INITIAL  :NEAR
+EXTERN  _PLAY_SENTENCE_ISR 	:NEAR
+EXTERN  fVoiceStandBy		:BIT
+EXTERN  fSentencePlaying	:BIT
+EXTERN  fPauseVoice		:BIT
+EXTERN  fIsRampDown 		:BIT
+EXTERN  fFilter			:BIT
+EXTERN  fIntHasBackup		:BIT
+EXTERN  fIsModifyRate			:BIT
+EXTERN  PlaySentenNumH		:BYTE
+EXTERN  PlaySentenNumL		:BYTE
+EXTERN  PlayVoiceNumH		:BYTE
+EXTERN  PlayVoiceNumL		:BYTE
+EXTERN  VolTmp			:BYTE
+
+
+;***************************************************************************
+;
+;	Macro
+;
+;***************************************************************************
+
+;==================================================================
+; Name: _POWER_AMP_ENABLE
+; Function: to enable external power amplifier
+; Input:
+;  -mPxCn: pin n of port X control
+;  -mPxn: pin n of port X
+; Remark:
+;==================================================================
+;_POWER_AMP_ENABLE   MACRO   mPxCn, mPxn
+;	CLR  mPxCn
+;	CLR  mPxn
+;ENDM   
+
+;==================================================================
+; Name: _POWER_AMP_DISABLE
+; Function: to disable external power amplifier
+; Input:
+;  -mPxCn: pin n of port X control
+;  -mPxn: pin n of port X
+; Remark:
+;==================================================================
+;_POWER_AMP_DISABLE   MACRO   mPxCn, mPxn
+;	CLR  mPxCn
+;	SET  mPxn
+;ENDM
+
+;==================================================================
+; Name: _MODIFY_SAMPLINGRATE
+; Function: modify sampling rate (only for _PLAY_VOICE)
+; Input:
+;  -mSamplingRate: the specified sampling rate
+; Remark:
+;==================================================================
+_MODIFY_SAMPLINGRATE   MACRO   mSamplingRate
+LOCAL MODIFY_SAMPLINGRATE_END
+	IF mSamplingRate!=0
+		; close timer 1 and backup T1ON
+		CLR  fIntHasBackup
+        SZ   T1ON
+        SET  fIntHasBackup
+        CLR  T1ON
+
+		; load samplingrate timer value		
+		MOV  A, (SystemFrequency/(4*mSamplingRate)) & 0FFH
+		MOV  TM1AL, A
+		MOV  A, ((SystemFrequency/(4*mSamplingRate))>>8) & 0FFH
+		MOV  TM1AH, A
+		
+		SET	 fIsModifyRate
+		
+; restore T1ON
+MODIFY_SAMPLINGRATE_END:
+        sz  fIntHasBackup
+        set T1ON
+        ;nop
+	ENDIF
+ENDM
+
+;==================================================================
+; Name: _PLAY_VOICE
+; Function: initialization for voice play function
+; Input:
+;  -mVocNumHigh: voice index (High byte)
+;  -mVocNumLow: voice index (Low byte)
+;  -mChl: voice channel
+;  -volume: voice volume
+;  -Reserve: no use
+; Remark:
+;==================================================================
+_PLAY_VOICE   MACRO   mVocNumHigh, mVocNumLow, mChl, mVol, Reserve
+IF mChl==0
+	IF _Last_Voice_File_Num!=0FFFFH
+;		IF _Last_Voice_File_Num < ((mVocNumHigh<<8)+mVocNumLow)
+;			MOV  A, (_Last_Voice_File_Num>>8) & 0FFH
+;			LMOV  PlayVoiceNumH, A
+;			MOV  A, _Last_Voice_File_Num & 0FFH
+;			LMOV  PlayVoiceNumL, A
+;		ELSE
+			MOV  A, mVocNumLow
+			LMOV  PlayVoiceNumL, A
+			MOV  A, mVocNumHigh
+			LMOV  PlayVoiceNumH, A
+;		ENDIF
+
+
+		MOV		A,mVol
+		MOV		VolTmp,A
+		
+		SUB		A,13
+		SZ		C
+		JMP		$+7
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		RL		VolTmp
+		RL		VolTmp
+		
+		MOV		A,05CH
+		ADDM	A,VolTmp
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		MOV		A,VolTmp
+		
+		;USVC bit7 =0: mute (DA and PA will enter low power mode)
+		SNZ   DACEN
+		jmp   $+3
+		OR   A,80H 
+		MOV    USVC,A
+		SET   DACEN
+		
+		
+		IF Reserve==1
+			SET  fFilter
+		ELSE
+			CLR  fFilter
+		ENDIF
+
+		CALL _PLAY_VOICE_INITIAL
+		SET  EMI
+	ENDIF				
+ELSE
+		NOP
+ENDIF
+ENDM  
+                               
+;==================================================================
+; Name: _PLAY_SENTENCE
+; Function: initialization for sentence play function
+; Input:
+;  -mSetenceHigh: sentence index (High byte)
+;  -mSentenceLow: sentence index (Low byte)
+;  -mChl: voice channel
+;  -volume: voice volume
+;  -Reserve: no use
+; Remark:
+;==================================================================
+_PLAY_SENTENCE   MACRO   mSentenceHigh, mSentenceLow, mChl, mVol, Reserve
+IF mChl==0
+	IF _Last_Sentence_File_Num!=0FFFFH
+;		IF _Last_Sentence_File_Num < ((mSentenceHigh<<8)+mSentenceLow)
+;			MOV  A, (_Last_Sentence_File_Num>>8) & 0FFH
+;			LMOV  PlaySentenNumH, A
+;			MOV  A, _Last_Sentence_File_Num & 0FFH
+;			LMOV  PlaySentenNumL, A
+;		ELSE
+			MOV  A, mSentenceHigh
+			LMOV  PlaySentenNumH, A
+			MOV  A, mSentenceLow
+			LMOV  PlaySentenNumL, A
+;		ENDIF
+
+		MOV		A,mVol
+		MOV		VolTmp,A
+		
+		SUB		A,13
+		SZ		C
+		JMP		$+7
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		RL		VolTmp
+		RL		VolTmp
+		
+		MOV		A,05CH
+		ADDM	A,VolTmp
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		MOV		A,VolTmp
+		
+		
+		SNZ   DACEN
+		jmp   $+3
+		OR   A,80H
+		MOV   USVC, A
+		SET   DACEN
+		
+		
+		IF Reserve==1
+			SET  fFilter
+		ELSE
+			CLR  fFilter
+		ENDIF
+		
+		CALL _PLAY_SENTENCE_INITIAL
+	ENDIF
+ELSE
+		NOP
+ENDIF
+ENDM	
+
+;==================================================================
+; Name: _PLAY_SENTENCE_INDEX
+; Function: initialization for sentence play function
+; Input:
+;  -mSentenceIndexH: sentence index high byte
+;  -mSentenceindexL: sentence index low byte
+;  -mChl: voice channel
+;  -volume: voice volume
+;  -Reserve: no use
+; Remark:
+;==================================================================
+_PLAY_SENTENCE_INDEX   MACRO   mSentenceIndexH, mSentenceIndexL, mChl, mVol, Reserve
+IF mChl==0
+	IF _Last_Sentence_File_Num!=0FFFFH
+
+		MOV		A,mSentenceIndexL
+		LMOV	PlaySentenNumL, A
+		MOV		A,mSentenceIndexH
+		LMOV	PlaySentenNumH, A
+	
+		SET     C
+		LMOV    A,PlaySentenNumL
+		SUB     A,1
+		LMOV    PlaySentenNumL,A
+		
+		SNZ     C
+		LDEC     PlaySentenNumH
+		
+		
+		CLR		C
+		LRLC	PlaySentenNumL
+		LRLC	PlaySentenNumH
+		
+		MOV		A,01H
+		LADDM	A,PlaySentenNumH
+		
+		
+		MOV		A,mVol
+		MOV		VolTmp,A
+		
+		SUB		A,13
+		SZ		C
+		JMP		$+7
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		RL		VolTmp
+		RL		VolTmp
+		
+		MOV		A,05CH
+		ADDM	A,VolTmp
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		MOV		A,VolTmp
+		
+		
+		SNZ   DACEN
+		jmp   $+3
+		OR   A,80H
+		MOV   USVC, A
+		SET   DACEN
+		
+		
+		IF Reserve==1
+			SET  fFilter
+		ELSE
+			CLR  fFilter
+		ENDIF
+		
+		CALL _PLAY_SENTENCE_INITIAL
+	ENDIF
+ELSE
+		NOP
+ENDIF
+ENDM
+	
+;==================================================================
+; Name: _VOLUME
+; Function: modify volume when playing voice or sentence
+; Input:
+;  -mVol: voice volume
+; Remark:
+;==================================================================
+_VOLUME   MACRO   mVol
+		
+		MOV		A,mVol
+		MOV		VolTmp,A
+		
+		SUB		A,13
+		SZ		C
+		JMP		$+7
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		RL		VolTmp
+		RL		VolTmp
+		
+		MOV		A,05CH
+		ADDM	A,VolTmp
+		
+		MOV		A,07FH
+		ANDM	A,VolTmp
+		
+		MOV		A,VolTmp
+		
+		SNZ   DACEN
+		jmp   $+3
+		OR   A,80H
+		MOV  USVC,A
+		SET   DACEN
+		
+ENDM 
+
+
+
+;==================================================================
+; Name: _PAUSE
+; Function: pause voice play
+; Remark:
+;==================================================================
+_PAUSE  MACRO 
+
+		SZ fSentencePlaying
+		CLR T0ON
+		CLR T1ON
+		
+ENDM
+
+
+
+
+;==================================================================
+; Name: _RESUME
+; Function: resume voice play
+; Remark:
+;==================================================================
+_RESUME  MACRO 
+
+		SZ fSentencePlaying
+		SET T0ON
+		SET T1ON
+		
+ENDM
+
+;==================================================================
+; Name: _SLEEP_INIT
+; Function: init before process sleep mode
+; Remark:
+;==================================================================
+_SLEEP_INIT   MACRO
+
+	  MOV    A,0A8H                  ;DISABLE WDT
+      MOV    WDTC,A
+      
+      MOV	A,0FFH
+      MOV	PAC,A
+      MOV   PAPU,A
+      
+      MOV	PBC,A
+      MOV   PBPU,A
+      
+      MOV	PCC,A
+      MOV   PCPU,A
+      
+      CALL   _STOP_PLAY
+      CALL   _DAC_RAMP_DOWN
+      CLR    FHIDEN
+      CLR    FSIDEN
+      
+ENDM
+
+;***************************************************************************
+;
+;	Voice Library Code
+;
+;***************************************************************************
+;--------------------------------------------
+IFNDEF _HOLTEK_C_
+	;EXTERN  _SETSTANDBY : NEAR	
+ 	HEDLIBCode	.SECTION	'CODE'
+ENDIF
+;--------------------------------------------
+
+
+;==================================================================
+; Name: _ENABLE_VDDIO
+; Function: enable vddio function
+; Remark:
+;==================================================================
+_ENABLE_VDDIO MACRO
+
+		MOV		A,PBS0
+		OR		A,03H
+		MOV		PBS0,A
+		
+
+ENDM
+
+;==================================================================
+; Name: _CLRRAM
+; Function: clear all banks of RAM
+; Remark:
+;==================================================================
+_CLRRAM   PROC
+         	    
+	    MOV  A,2          ;;ram 1 ,ram 2
+	    MOV  MP2L,A 
+		
+		MOV  A, 00H
+		MOV  MP1H,A
+LOOP:   MOV  A, 80H			         ; start addr to clear
+		MOV  MP1L, A
+		MOV  A, 0FFH-7FH	         ; ram range to clear
+	    CLR  IAR1                    ; only clear the bank0 ram
+		INC  MP1L
+		SDZ  ACC
+		JMP  $-3
+		
+		SDZ  MP2L                   ;;MP2L no function
+		JMP  LOOP1	
+		RET
+LOOP1:  INC  MP1H
+        JMP  LOOP
+
+_CLRRAM   ENDP		
+	
+;==================================================================
+; Name: _SYSTEM_INITIALIZATION
+; Function: initialization for voice library
+; Remark:
+;  1. call this procedure before using voice library
+;==================================================================
+_SYSTEM_INITIALIZATION   PROC
+		CLR  WDT
+		CLR  EMI
+		CLR  T1ON
+		CLR  T0ON
+		SET  fVoiceStandBy
+		CLR  fSentencePlaying
+		
+		CLR  CKS2
+		CLR  CKS1
+		CLR  CKS0
+		CLR  FHS
+IF   SystemFrequency==8000000        
+        MOV A,01h  ;  ----0001  HIRC 8M
+        
+ELSE
+      IF   SystemFrequency==12000000        
+            MOV A,05h  ;  ----0101  HIRC 12M
+      ELSE      
+             MOV A,09h ;  ----1001  HIRC 16M
+      ENDIF        
+ENDIF        
+        MOV  HIRCC,A 
+LPP1:   MOV  A,HIRCC
+        AND  A, 02H
+	    SZ  Z
+	    JMP LPP1
+	  
+	    MOV A,01010101B       ;;SPI PIN 
+        MOV PCS1,A 
+        
+		MOV		A,0F0H
+		ORM		A,PCPU
+        
+        
+       ;;SET PAEN              ;;OPA EN
+           
+       ; MOV  A,7FH
+        MOV  A,67H
+        MOV  USVC,A
+        CLR  DACEN
+		
+		MOV  VolTmp, A
+
+		; set timer0 -> sentence timer (delay 1ms)
+
+IF   SystemFrequency>=8000000
+                MOV A,20H
+                MOV TM0C0,A
+                MOV A,0C1H
+                MOV TM0C1,A
+                MOV A,(SystemFrequency/(16*1000))&0FFH
+                MOV TM0AL,A
+                MOV A,(SystemFrequency/(16*1000))>>8
+                MOV TM0AH,A
+ELSE
+                MOV A,00H              ;;;;4M
+                MOV TM0C0,A
+                MOV A,0C1H
+                MOV TM0C1,A
+                MOV A,1000&0FFH
+                MOV TM0AL,A
+                MOV A,1000>>8
+                MOV TM0AH,A
+ENDIF
+
+
+		        RET
+_SYSTEM_INITIALIZATION   ENDP
+
+;==================================================================
+; Name: _DAC_RAMP_UP
+; Function: open DAC and do ramp up
+; Remark:
+;  1. call this procedure before voice or sentence play
+;==================================================================
+_DAC_RAMP_UP   PROC
+		CLR  fIsRampDown
+		;check if dac enable
+		SNZ  PAEN
+		JMP  VOICE_UP_INITIALIZATION		
+		SZ   DACEN        
+		JMP  VOICE_UP_START
+
+VOICE_UP_INITIALIZATION:
+	
+        MOV  A,54H                        ;;;muteb =0
+        MOV  USVC,A  
+        CLR  DAL
+		CLR  DAH                     
+VOICE_UP_START:
+        MOV  A,0F0H
+        ANDM A,DAL 
+        MOV  A, USVC
+        AND  A, 0FFH
+		SZ   ACC
+		JMP  JUDGE_IF_PLUS_OR_MINUS    
+        AND  A, 0FFH
+        ORM  A, USVC
+VOICE_UP_PLUS_INITIAL:		
+		SET  PAEN
+		SET  DACEN	     
+        MOV  A, VOICE_DELAY-1	; for delay
+		SDZ  ACC
+		JMP  $-1	                 
+VOICE_UP_PLUS_LOOP:
+		; ramp up by incrasing 0010H
+		CLR  WDT
+		MOV  A, VOICE_RAMP_LOOP_CNT-1	; for delay
+		SDZ  ACC
+		JMP  $-1
+		SZ   DAH.7
+		JMP  VOICE_UP_END
+		MOV  A, 10H
+		ADDM A, DAL
+		MOV  A, 0
+		ADCM A, DAH
+		JMP  VOICE_UP_PLUS_LOOP
+JUDGE_IF_PLUS_OR_MINUS:
+		MOV  A, 80H
+		XOR  A, DAH    
+		SZ   Z
+		JMP  VOICE_UP_END		; if DAH = 80H -> no need to ramp up
+		SNZ  DAH.7				; if DAH > 80H -> minus DA to 80H
+		JMP  VOICE_UP_PLUS_INITIAL                     
+VOICE_UP_MINUS_LOOP:            
+		CLR  WDT
+		MOV  A, VOICE_RAMP_LOOP_CNT
+		SDZ  ACC	
+		JMP  $-1
+		MOV  A, 0F0H
+		ADDM A, DAL
+		MOV  A, 0FFH
+		ADCM A, DAH
+		SNZ  DAH.7
+		JMP  VOICE_UP_END
+		JMP  VOICE_UP_MINUS_LOOP
+VOICE_UP_END:  
+		CLR  DAL
+		MOV  A, 80H
+		MOV  DAH, A
+		MOV		A, VolTmp
+        SZ   DACEN
+        SET  DACEN
+        OR  A,80H
+        SET  MUTEB
+        MOV  USVC, A
+		SZ   fIsRampDown
+		JMP  VOICE_DOWN_START
+		RET
+_DAC_RAMP_UP   ENDP     
+                                   
+;==================================================================
+; Name: _DAC_RAMP_DOWN
+; Function: close DAC and do ramp down
+; Remark:
+;  1. call this procedure after voice or sentence play
+;==================================================================
+_DAC_RAMP_DOWN   PROC
+		SET  fIsRampDown
+		CLR  T1ON
+        CLR  PTMA0E	; close timer1 interrup
+        CLR  MF1F
+        CLR  MF1E
+        SNZ  DACEN
+		RET
+		; check if DA is 8000H -> not ramp it up to 8000H    
+		MOV  A, 80H
+		XOR  A, DAH
+		SZ   ACC
+		JMP  VOICE_UP_START
+VOICE_DOWN_START:
+		 MOV  A,0F0H
+		 ANDM A,DAL 
+		 MOV A,054H
+		 MOV USVC,A
+		 SET DACEN
+		 CLR MUTEB
+VOICE_DOWN_LOOP:		; adjust all DA to 0000H
+		CLR  WDT
+		MOV  A, VOICE_RAMP_LOOP_CNT-1
+		SDZ  ACC
+		JMP  $-1
+		;NOP
+		MOV  A, 0F0H	; +0FF0H = -10H
+		ADDM A, DAL
+		MOV  A, 0FFH
+		ADCM A, DAH
+		SZ   DAH
+		JMP  VOICE_DOWN_LOOP
+		SZ   DAL
+		JMP  VOICE_DOWN_LOOP
+RAMP_DOWN_END:
+        MOV  A, VOICE_DELAY-1	; for delay
+		SDZ  ACC
+		JMP  $-1 
+		SET  fVoiceStandBy
+		CLR  DACEN
+		CLR  PAEN
+		RET
+_DAC_RAMP_DOWN   ENDP
+
+;reserved...                     
+_FUNCCHECKSUM:         
+	ret

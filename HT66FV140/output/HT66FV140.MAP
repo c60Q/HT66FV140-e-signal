@@ -1,0 +1,367 @@
+
+Linker Version 8.8.0.230825
+Input Object File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140.OBJ
+Input Object File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\STARTUP1_L.OBJ
+Input Object File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ
+Input Object File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ
+Input Object File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ
+Input Object File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ
+
+Input Library File: D:\Users\racheal\Desktop\1.deskwork\20240116_newWorkshop\2.C500\HT-IDE3000V8.x\LIB\LIBHOLTEKGCC.LIB
+Input Library File: D:\Users\racheal\Desktop\1.deskwork\20240116_newWorkshop\2.C500\HT-IDE3000V8.x\LIB\v3_lmrsc.lib
+Input Library File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib
+Input Library File: D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib
+
+
+     Bank    Start     End      Length     Class    AvgIns    Name
+     00h     0000h     0000h    0001h      CODE               @code (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140.OBJ)
+     00h     0001h     0006h    0006h      CODE               CODE2 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     0008h     000ah    0003h      CODE               CODETIOME0 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     000ch     000eh    0003h      CODE               CODETIME1 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     000fh     0012h    0004h      CODE               LIBRARYISUSECODE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     0014h     0017h    0004h      CODE               @IIC_ISR_code (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     0018h     0038h    0021h      CODE               @start (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140.OBJ)
+     00h     0039h     00cch    0094h      CODE               HEDLIBCODE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     00cdh     025eh    0192h      CODE               VOICELIBRARYCODE_1 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     025fh     026fh    0011h      CODE               PCM16_VOICE_LIBRARY_CODE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     0270h     0284h    0015h      CODE               _main (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140.OBJ)
+     00h     0285h     0296h    0012h      CODE               @ROMDATA_BASE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\STARTUP1_L.OBJ)
+     00h     0297h     02b3h    001dh      CODE               _PLAY_VOICE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     02b4h     02cfh    001ch      CODE               _PLAY_SENTENCE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     02d0h     02fch    002dh      CODE               _PLAY_SENTENCE_INDEX (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     02fdh     0311h    0015h      CODE               _VOLUME_CHOICE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     0312h     0315h    0004h      CODE               _ENABLE_VDDIO (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     0316h     0319h    0004h      CODE               _PAUSE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     031ah     031dh    0004h      CODE               _RESUME (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     031eh     032bh    000eh      CODE               _SLEEP_INIT (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     032ch     033fh    0014h      CODE               _IIC_Slave_Init (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     0340h     0423h    00e4h      CODE               _IIC_ISR (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     0424h     0432h    000fh      CODE               _cmdProcess (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     0433h     0435h    0003h      CODE               _CROM2PROM (CROM2PROM)
+     00h     057eh     0582h    0005h      CODE               HT45FLIBCODE_2 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     0583h     058ch    000ah      CODE               CHECKCHOICECODE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     0080h     0080h    0001h      DATA     2         @data_ra (D:\Users\racheal\Desktop\1.deskwork\20240116_newWorkshop\2.C500\HT-IDE3000V8.x\LIB\LIBHOLTEKGCC.LIB)
+     00h     0081h     0094h    0014h      DATA     5.55      HT66FVLIBDATA (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     0095h     0095h    0001h      DATA     2         @data_r114 (isr:ra~rh)
+     00h     0096h     0096h    0001h      DATA     2         @data_r214 (isr:ra~rh)
+     00h     0097h     0097h    0001h      DATA     22        @data_ra14 (isr:ra~rh)
+     00h     0098h     0098h    0001h      DATA     11        @data_rb14 (isr:ra~rh)
+     00h     0099h     0099h    0001h      DATA     4         @data_rc14 (isr:ra~rh)
+     00h     009eh     009eh    0001h      DATA     5         @HCCINIT___checksum_1951 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     009fh     009fh    0001h      DATA     5         @HCCINIT_cmdType (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     00a0h     00a0h    0001h      DATA     4         @HCCINIT___rxCnt_1950 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     00a1h     00a1h    0001h      DATA     4         @HCCINIT___txCnt_1949 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     00a2h     00a4h    0003h      DATA     3.3333    @HCCINIT_voiceInfo (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     00a5h     00bah    0016h      DATA     1.9091    @HCCINIT_iicInfoStruct (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     00bbh     00bbh    0001h      DATA     2         @HCCINIT0___rxLen_1953 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     00bch     00bch    0001h      DATA     2         @HCCINIT0___txLen_1952 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     00bdh     00bdh    0001h      DATA     2         @data_r314 (isr:ra~rh)
+     00h     00beh     00beh    0001h      DATA     2         @data_r414 (isr:ra~rh)
+     00h     00bfh     00bfh    0001h      DATA     2         @data_r514 (isr:ra~rh)
+     00h     00c0h     00c0h    0001h      DATA     2         @data_r614 (isr:ra~rh)
+     01h     0080h     0090h    0011h      DATA     4.3529    HT66FVLIBDATA1 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+
+     Local Sections
+
+     Bank    Start     End      Length     Class    AvgIns    Name
+     00h     009eh     009eh    0000h      LOCAL    0         @dummy (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140.OBJ)
+     00h     009eh     009eh    0000h      LOCAL    0         _main (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _CLRRAM (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _SYSTEM_INITIALIZATION (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _IIC_Slave_Init (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _DAC_RAMP_UP (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     009bh     009dh    0003h      LOCAL    2.6667    _PLAY_VOICE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _PLAY_VOICE_INITIAL (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      LOCAL    0         _SET_DAC_TO_INITIAL (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      LOCAL    0         _SPI_FLASH_READ (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      LOCAL    0         _SPI_FLASH_READSERIATE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      LOCAL    0         _IS_USE_ADPCM4_LIBRARY (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _IS_USE_UPCM8_LIBRARY (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _IS_USE_PCM12_LIBRARY (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _IS_USE_PCM16_LIBRARY (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     009ah     009ah    0000h      LOCAL    0         _CHECK_PLAYVOICE_FINISH (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _DAC_RAMP_DOWN (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICE_LIB.OBJ)
+     00h     009eh     009eh    0000h      LOCAL    0         _cmdProcess (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     009bh     009dh    0003h      LOCAL    1.3333    _PLAY_SENTENCE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _PLAY_SENTENCE_INITIAL (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009dh    0003h      LOCAL    1.3333    _PLAY_SENTENCE_INDEX (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _SLEEP_INIT (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      LOCAL    0         _STOP_PLAY (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      LOCAL    0         @dummy20 (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     009ah     009ah    0001h      LOCAL    6         _IIC_ISR (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_IIC.OBJ)
+     00h     009ah     009ah    0000h      LOCAL    0         _Crom2Prom (CROM2PROM)
+     00h     009bh     009bh    0000h      LOCAL    0         _GET_VOICE_DATA (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      LOCAL    0         _GET_AND_PROCESS_SENTENCE_DATA (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      LOCAL    0         _PCM16_PLAY_VOICE_DATA (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+
+     Indepentent Local Sections
+
+     Bank    Start     End      Length     Class    AvgIns    Name
+     00h     009bh     009bh    0001h      ILOCAL   2         _VOLUME_CHOICE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      ILOCAL   0         _ENABLE_VDDIO (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      ILOCAL   0         _PAUSE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      ILOCAL   0         _RESUME (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140_VOICELIB_CALL.OBJ)
+     00h     009bh     009bh    0000h      ILOCAL   0         CHECK_CONTROL_CODE (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     009bh     009bh    0000h      ILOCAL   0         CHECK_VOICE_PLAY_WHAT (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\VOICE_LIBRARY_CHOICE.OBJ)
+     00h     009bh     009bh    0000h      ILOCAL   0         _PLAY_VOICE_ISR (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      ILOCAL   0         _PLAY_VOICE_DATA (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      ILOCAL   0         _ISR_RETURN_FUNCTION (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      ILOCAL   0         _PLAY_SENTENCE_ISR (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+     00h     009bh     009bh    0000h      ILOCAL   0         _PCM16_GET_VOICE_DATA (D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\voice\HT66FV140_Voice_Library.lib)
+
+     Public Symbols Information
+     Address            Public by Name
+     0091h              BACKUPTBHP
+     0092h              BACKUPTBLP
+     0583h              CHECK_CONTROL_CODE
+     01a8h              CHECK_IS_SILENCE
+     0588h              CHECK_VOICE_PLAY_WHAT
+     0088h              CONTROLCODE
+     008eh              DXNH
+     008fh              DXNL
+     01aeh              END_PLAY_VOICE
+     0081h[4]           FFILTER
+     0081h[5]           FINTHASBACKUP
+     0082h[5]           FISMODIFYRATE
+     0081h[3]           FISRAMPDOWN
+     0082h[2]           FISSOURCEMULTI32
+     0081h[2]           FPAUSEVOICE
+     0081h[1]           FSENTENCEPLAYING
+     0082h[1]           FTOCHANGEVOL
+     0082h[0]           FTOENHANCEVOICE
+     0082h[4]           FTOGETFIRSTDATA
+     0081h[0]           FVOICESTANDBY
+     01c1h              ISR_RETURN_ADPCM4
+     01c6h              ISR_RETURN_PCM12
+     01c6h              ISR_RETURN_PCM16
+     01c1h              ISR_RETURN_UPCM8
+     025fh              PCM16_JUDGE_CONTROL_CODE
+     0187h              PLAYSENTENNUMH
+     0188h              PLAYSENTENNUML
+     0189h              PLAYVOICENUMH
+     018ah              PLAYVOICENUML
+     008ch              TABLEPOINTER
+     008ah              TOGETTEMPDATA
+     0083h              VOICEDATAH
+     0084h              VOICEDATAL
+     0085h              VOICEDATALENH
+     0086h              VOICEDATALENL
+     008bh              VOICEENHANCEIDX
+     0087h              VOICEOP
+     008dh              VOICETEMPDATAL
+     0090h              VOICETYPEINDEX
+     0089h              VOLTMP
+     0001h              _CHECK_PLAYVOICE_FINISH
+     0039h              _CLRRAM
+     0434h              _Crom2Prom
+     0433h              _Crom2PromNext
+     00a8h              _DAC_RAMP_DOWN
+     006ah              _DAC_RAMP_UP
+     0312h              _ENABLE_VDDIO
+     0340h              _IIC_ISR
+     032ch              _IIC_Slave_Init
+     01c6h              _ISR_RETURN
+     000fh              _IS_USE_ADPCM4_LIBRARY
+     0011h              _IS_USE_PCM12_LIBRARY
+     0012h              _IS_USE_PCM16_LIBRARY
+     0010h              _IS_USE_UPCM8_LIBRARY
+     0316h              _PAUSE
+     0267h              _PCM16_PLAY_VOICE_DATA
+     02b4h              _PLAY_SENTENCE
+     02d0h              _PLAY_SENTENCE_INDEX
+     01cah              _PLAY_SENTENCE_INITIAL
+     01edh              _PLAY_SENTENCE_ISR
+     0297h              _PLAY_VOICE
+     009bh              _PLAY_VOICE_2
+     00fbh              _PLAY_VOICE_INITIAL
+     0188h              _PLAY_VOICE_ISR
+     031ah              _RESUME
+     031eh              _SLEEP_INIT
+     00f3h              _SPI_FLASH_READSERIATE
+     01bah              _STOP_PLAY
+     0049h              _SYSTEM_INITIALIZATION
+     02fdh              _VOLUME_CHOICE
+     0424h              _cmdProcess
+     009fh              _cmdType
+     00a5h              _iicInfoStruct
+     0270h              _main
+     00a2h              _voiceInfo
+     0095h              r114
+     0096h              r214
+     00bdh              r314
+     00beh              r414
+     00bfh              r514
+     00c0h              r614
+     0080h              ra
+     0097h              ra14
+     0098h              rb14
+     0099h              rc14
+     0284h              startup_value_1
+
+     Address            Public by Value
+     0001h              _CHECK_PLAYVOICE_FINISH
+     000fh              _IS_USE_ADPCM4_LIBRARY
+     0010h              _IS_USE_UPCM8_LIBRARY
+     0011h              _IS_USE_PCM12_LIBRARY
+     0012h              _IS_USE_PCM16_LIBRARY
+     0039h              _CLRRAM
+     0049h              _SYSTEM_INITIALIZATION
+     006ah              _DAC_RAMP_UP
+     0080h              ra
+     0083h              VOICEDATAH
+     0084h              VOICEDATAL
+     0085h              VOICEDATALENH
+     0086h              VOICEDATALENL
+     0087h              VOICEOP
+     0088h              CONTROLCODE
+     0089h              VOLTMP
+     008ah              TOGETTEMPDATA
+     008bh              VOICEENHANCEIDX
+     008ch              TABLEPOINTER
+     008dh              VOICETEMPDATAL
+     008eh              DXNH
+     008fh              DXNL
+     0090h              VOICETYPEINDEX
+     0091h              BACKUPTBHP
+     0092h              BACKUPTBLP
+     0095h              r114
+     0096h              r214
+     0097h              ra14
+     0098h              rb14
+     0099h              rc14
+     009bh              _PLAY_VOICE_2
+     009fh              _cmdType
+     00a2h              _voiceInfo
+     00a5h              _iicInfoStruct
+     00a8h              _DAC_RAMP_DOWN
+     00bdh              r314
+     00beh              r414
+     00bfh              r514
+     00c0h              r614
+     00f3h              _SPI_FLASH_READSERIATE
+     00fbh              _PLAY_VOICE_INITIAL
+     0187h              PLAYSENTENNUMH
+     0188h              _PLAY_VOICE_ISR
+     0188h              PLAYSENTENNUML
+     0189h              PLAYVOICENUMH
+     018ah              PLAYVOICENUML
+     01a8h              CHECK_IS_SILENCE
+     01aeh              END_PLAY_VOICE
+     01bah              _STOP_PLAY
+     01c1h              ISR_RETURN_ADPCM4
+     01c1h              ISR_RETURN_UPCM8
+     01c6h              _ISR_RETURN
+     01c6h              ISR_RETURN_PCM12
+     01c6h              ISR_RETURN_PCM16
+     01cah              _PLAY_SENTENCE_INITIAL
+     01edh              _PLAY_SENTENCE_ISR
+     025fh              PCM16_JUDGE_CONTROL_CODE
+     0267h              _PCM16_PLAY_VOICE_DATA
+     0270h              _main
+     0284h              startup_value_1
+     0297h              _PLAY_VOICE
+     02b4h              _PLAY_SENTENCE
+     02d0h              _PLAY_SENTENCE_INDEX
+     02fdh              _VOLUME_CHOICE
+     0312h              _ENABLE_VDDIO
+     0316h              _PAUSE
+     031ah              _RESUME
+     031eh              _SLEEP_INIT
+     032ch              _IIC_Slave_Init
+     0340h              _IIC_ISR
+     0081h[0]           FVOICESTANDBY
+     0081h[1]           FSENTENCEPLAYING
+     0081h[2]           FPAUSEVOICE
+     0081h[3]           FISRAMPDOWN
+     0081h[4]           FFILTER
+     0081h[5]           FINTHASBACKUP
+     0082h[0]           FTOENHANCEVOICE
+     0082h[1]           FTOCHANGEVOL
+     0082h[2]           FISSOURCEMULTI32
+     0082h[4]           FTOGETFIRSTDATA
+     0082h[5]           FISMODIFYRATE
+     0424h              _cmdProcess
+     0433h              _Crom2PromNext
+     0434h              _Crom2Prom
+     0583h              CHECK_CONTROL_CODE
+     0588h              CHECK_VOICE_PLAY_WHAT
+
+Warning(L3009) : Same sub function exists between ISR(14H) CMG and MAIN CMG: _CHECK_PLAYVOICE_FINISH
+
+ROM Usage Statistics
+     Size      Used     Percentage
+     1000h     0442h    26%
+
+RAM Usage Statistics
+    Bank      Size      Used     Percentage
+     00h       0080h     0041h    50%
+     01h       0080h     0011h    13%
+     Total     0100h     0052h    32%
+
+Use Stack Count
+_main: 4
+_PLAY_SENTENCE: 2
+_PLAY_SENTENCE_INDEX: 2
+_SLEEP_INIT: 1
+_IIC_ISR: 1
+_GET_VOICE_DATA: 1
+_GET_AND_PROCESS_SENTENCE_DATA: 1
+_PCM16_PLAY_VOICE_DATA: 1
+
+Call Tree
+    @dummy
+        _main (0)
+            _CLRRAM (1)
+            _SYSTEM_INITIALIZATION (1)
+            _IIC_Slave_Init (1)
+            _DAC_RAMP_UP (1)
+            _PLAY_VOICE (1)
+                _PLAY_VOICE_INITIAL (2)
+                    _SET_DAC_TO_INITIAL (3)
+                    _SPI_FLASH_READ (3)
+                    _SPI_FLASH_READSERIATE (3)
+                    _IS_USE_ADPCM4_LIBRARY (3)
+                    _IS_USE_UPCM8_LIBRARY (3)
+                    _IS_USE_PCM12_LIBRARY (3)
+                    _IS_USE_PCM16_LIBRARY (3)
+            _CHECK_PLAYVOICE_FINISH (1)
+            _DAC_RAMP_DOWN (1)
+            _cmdProcess (1)
+                _DAC_RAMP_UP (2)
+                _PLAY_VOICE (2)
+                    _PLAY_VOICE_INITIAL (3)
+                        _SET_DAC_TO_INITIAL (4)
+                        _SPI_FLASH_READ (4)
+                        _SPI_FLASH_READSERIATE (4)
+                        _IS_USE_ADPCM4_LIBRARY (4)
+                        _IS_USE_UPCM8_LIBRARY (4)
+                        _IS_USE_PCM12_LIBRARY (4)
+                        _IS_USE_PCM16_LIBRARY (4)
+    _PLAY_SENTENCE
+        _PLAY_SENTENCE_INITIAL (0)
+            _SET_DAC_TO_INITIAL (1)
+            _SPI_FLASH_READ (1)
+            _SPI_FLASH_READSERIATE (1)
+    _PLAY_SENTENCE_INDEX
+        _PLAY_SENTENCE_INITIAL (0)
+            _SET_DAC_TO_INITIAL (1)
+            _SPI_FLASH_READ (1)
+            _SPI_FLASH_READSERIATE (1)
+    _SLEEP_INIT
+        _STOP_PLAY (0)
+        _DAC_RAMP_DOWN (0)
+    @dummy20
+        _IIC_ISR (0)
+            _Crom2Prom (1)
+            _CHECK_PLAYVOICE_FINISH (1)
+    _GET_VOICE_DATA
+        _SPI_FLASH_READSERIATE (0)
+    _GET_AND_PROCESS_SENTENCE_DATA
+        _SPI_FLASH_READ (0)
+        _SPI_FLASH_READSERIATE (0)
+    _PCM16_PLAY_VOICE_DATA
+        _SPI_FLASH_READSERIATE (0)
+
+HLINK: Program entry point at section '@code' (address 0) of file 'D:\Users\racheal\Desktop\Untitled-140-1\HT66FV140\output\HT66FV140.OBJ'
+
+Total 0 error(s), Total 1 Warning(s)

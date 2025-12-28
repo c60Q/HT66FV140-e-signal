@@ -1,0 +1,45 @@
+"File: HT66FV140_Voice_Lib.asm  Assembler  Version 2.98      Page 1
+
+
+   1  0000              #include "HT66FV140.inc"
+
+
+   2  0000              #include HT66FV140.hed 
+
+
+   3  0094              
+   4  0094              PUBLIC	 _SYSTEM_INITIALIZATION
+   5  0094              PUBLIC	 _CLRRAM
+   6  0094              PUBLIC   _DAC_RAMP_UP
+   7  0094              PUBLIC   _DAC_RAMP_DOWN
+   8  0094              PUBLIC   _CHECK_PLAYVOICE_FINISH
+   9  0094                                                         ;extra interrupt entry. 
+  10  0000              codetiome0    .section    at   08H   'code'
+  11  0000  0001         	CLR		WDT
+  12  0001  0005        	CLR		WDT2
+  13  0002  2800     E  	JMP 	_PLAY_SENTENCE_ISR		;Timer 0 Interrupt Service Routine
+  14  0003              	
+  15  0000              codetime1  .section    at   0CH   'code'	            
+  16  0000  0001         	CLR		WDT
+  17  0001  0005        	CLR		WDT2
+  18  0002  2800     E  	JMP 	_PLAY_VOICE_ISR         ;Timer 1 Interrupt Service Routine( voice SamplingReat Timer ISR)
+  19  0003              	
+  20  0003              	
+  21  0003              ;==================================================================
+  22  0003              ; Name: check paly end
+  23  0003              ; Function: return  1: finish
+  24  0003              ;                   0: unfinish
+  25  0003              ;==================================================================
+  26  0000              code2 .section	'code'
+  27  0000              _CHECK_PLAYVOICE_FINISH proc
+  28  0000  0F00            MOV	A,00H
+  29  0001  3C00     E      SZ fSentencePlaying  ;;0 OVER
+  30  0002  0003            RET
+  31  0003  3C00     E  	SZ	fVoiceStandBy	
+  32  0004  0F01        	MOV	A,01H
+  33  0005  0003        	RET
+  34  0006              _CHECK_PLAYVOICE_FINISH ENDP   
+  35  0006              
+
+
+        0 Errors, 0 Warnings
